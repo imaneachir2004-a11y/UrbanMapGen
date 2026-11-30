@@ -1,0 +1,50 @@
+{
+    "project": "UrbanMap Gen",
+    "image_size": 256,
+    "batch_size": 8,
+    "random_seed": 42,
+    "learning_rate": 0.0002,
+    "optimizer": "Adam",
+    "beta1": 0.5,
+    "beta2": 0.999,
+    "generator": "U-Net",
+    "discriminator": "PatchGAN",
+    "lambda_L1": 100,
+    "lambda_edge": 10,
+    "lambda_continuity": 2,
+    "prediction_threshold": 0.5,
+    "dataset": {
+        "name": "Maps Pix2Pix",
+        "train": 986,
+        "validation": 110,
+        "test": 1098,
+        "total": 2194
+    },
+    "hsv_thresholds": {
+        "orange_lower": [
+            8,
+            100,
+            120
+        ],
+        "orange_upper": [
+            30,
+            255,
+            255
+        ],
+        "white_lower": [
+            0,
+            0,
+            250
+        ],
+        "white_upper": [
+            179,
+            5,
+            255
+        ]
+    },
+    "connectivity": {
+        "pairs_per_image": 200,
+        "tolerance_pixels": 3,
+        "connectivity": 8
+    }
+}

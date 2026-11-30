@@ -1,0 +1,2 @@
+Total_Pixels,True_Positives,False_Positives,Uncertain,Precision_Classified,Lower_Bound,Upper_Bound,Annotation_Method
+300,250,0,50,1.0,0.8333333333333334,1.0,AI-assisted visual review
