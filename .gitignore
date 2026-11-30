@@ -1,0 +1,13 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+.venv/
+*.pyc
+*.pth
+*.pt
+*.ckpt
+*.zip
+*.tar.gz
+data/
+processed_dataset/
+road_masks/
