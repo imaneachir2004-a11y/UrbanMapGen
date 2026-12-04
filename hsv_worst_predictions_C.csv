@@ -1,0 +1,4 @@
+Split,Model,File,IoU,Precision,Recall,F1,TP,FP,FN,Components,Endpoints,False_Road_Length,Break_Proxy,Skeleton_Length,Reference_Skeleton_Length
+test,C,1076.png,0.0,0.0,0.0,0.0,0,646,405,20,33,173,1.0,173,116
+test,C,117.png,0.0,0.0,0.0,0.0,0,14,126,1,2,4,0.5,5,37
+test,C,201.png,0.0,,0.0,0.0,0,0,6157,0,0,0,,0,2114

@@ -1,0 +1,269 @@
+{
+    "project": "UrbanMap Gen",
+    "architecture": "Pix2Pix - U-Net + PatchGAN",
+    "resolution": 256,
+    "dataset": {
+        "train": 986,
+        "validation": 110,
+        "test": 1098,
+        "total": 2194
+    },
+    "models": {
+        "A": "Pix2Pix standard",
+        "B": "Pix2Pix + Edge Loss",
+        "C": "Pix2Pix + Edge Loss + Continuity Loss",
+        "Classical": "Classical image processing"
+    },
+    "generator_parameters": 54415043,
+    "evaluation": {
+        "protocol": "Harmonized HSV",
+        "evaluated_predictions": 4832,
+        "connection_pairs_per_image": 200,
+        "spatial_tolerance_pixels": 3
+    },
+    "continuity_comparison": {
+        "comparable_images": 1083,
+        "improved": 398,
+        "degraded": 508,
+        "unchanged": 177,
+        "excluded": 15
+    },
+    "pixel_and_topology_results": [
+        {
+            "Split": "test",
+            "Model": "A",
+            "IoU": 0.2798038092,
+            "Precision": 0.5332344825,
+            "Recall": 0.3760574671,
+            "F1": 0.4238427864,
+            "Components": 99.8506375228,
+            "Endpoints": 149.1830601093,
+            "False_Road_Length": 256.8032786885,
+            "Break_Proxy": 0.4050009557
+        },
+        {
+            "Split": "test",
+            "Model": "B",
+            "IoU": 0.2428845952,
+            "Precision": 0.5568865803,
+            "Recall": 0.3063185984,
+            "F1": 0.3762772644,
+            "Components": 82.6539162113,
+            "Endpoints": 129.223132969,
+            "False_Road_Length": 188.7486338798,
+            "Break_Proxy": 0.3045569439
+        },
+        {
+            "Split": "test",
+            "Model": "C",
+            "IoU": 0.271251088,
+            "Precision": 0.5683044531,
+            "Recall": 0.3479690177,
+            "F1": 0.4107201743,
+            "Components": 79.3378870674,
+            "Endpoints": 127.0883424408,
+            "False_Road_Length": 174.1921675774,
+            "Break_Proxy": 0.325697934
+        },
+        {
+            "Split": "test",
+            "Model": "Classical",
+            "IoU": 0.0752213246,
+            "Precision": 0.0976617337,
+            "Recall": 0.2596125483,
+            "F1": 0.1359361116,
+            "Components": 89.8324225865,
+            "Endpoints": 300.4180327869,
+            "False_Road_Length": 2735.664845173,
+            "Break_Proxy": 0.801497689
+        },
+        {
+            "Split": "validation",
+            "Model": "A",
+            "IoU": 0.2722993129,
+            "Precision": 0.5080150726,
+            "Recall": 0.3806162269,
+            "F1": 0.4080432215,
+            "Components": 90.7727272727,
+            "Endpoints": 132.4727272727,
+            "False_Road_Length": 295.8363636364,
+            "Break_Proxy": 0.5122077331
+        },
+        {
+            "Split": "validation",
+            "Model": "B",
+            "IoU": 0.2435081447,
+            "Precision": 0.5238299887,
+            "Recall": 0.3232932269,
+            "F1": 0.3719846833,
+            "Components": 76.6090909091,
+            "Endpoints": 117.6818181818,
+            "False_Road_Length": 249.0909090909,
+            "Break_Proxy": 0.4121244465
+        },
+        {
+            "Split": "validation",
+            "Model": "C",
+            "IoU": 0.2593490382,
+            "Precision": 0.5488027444,
+            "Recall": 0.3420805584,
+            "F1": 0.3908007354,
+            "Components": 69.4818181818,
+            "Endpoints": 108.2454545455,
+            "False_Road_Length": 197.8363636364,
+            "Break_Proxy": 0.4183545802
+        },
+        {
+            "Split": "validation",
+            "Model": "Classical",
+            "IoU": 0.0584860262,
+            "Precision": 0.0813422708,
+            "Recall": 0.2027458115,
+            "F1": 0.1069460803,
+            "Components": 82.4090909091,
+            "Endpoints": 250.4818181818,
+            "False_Road_Length": 2115.9090909091,
+            "Break_Proxy": 0.8198511254
+        }
+    ],
+    "connectivity_macro": [
+        {
+            "Split": "test",
+            "Model": "A",
+            "Precision": 0.7790485826,
+            "Recall": 0.089126581,
+            "F1": 0.1407728666
+        },
+        {
+            "Split": "test",
+            "Model": "B",
+            "Precision": 0.791487535,
+            "Recall": 0.0606493861,
+            "F1": 0.1004222197
+        },
+        {
+            "Split": "test",
+            "Model": "C",
+            "Precision": 0.782750867,
+            "Recall": 0.089477322,
+            "F1": 0.1355952681
+        },
+        {
+            "Split": "test",
+            "Model": "Classical",
+            "Precision": 0.7418837171,
+            "Recall": 0.0483720515,
+            "F1": 0.0777890916
+        },
+        {
+            "Split": "validation",
+            "Model": "A",
+            "Precision": 0.7352155936,
+            "Recall": 0.1398818423,
+            "F1": 0.2005979364
+        },
+        {
+            "Split": "validation",
+            "Model": "B",
+            "Precision": 0.784948652,
+            "Recall": 0.1115498881,
+            "F1": 0.1656110188
+        },
+        {
+            "Split": "validation",
+            "Model": "C",
+            "Precision": 0.7853871971,
+            "Recall": 0.1211816813,
+            "F1": 0.1785391934
+        },
+        {
+            "Split": "validation",
+            "Model": "Classical",
+            "Precision": 0.8095516665,
+            "Recall": 0.0591288039,
+            "F1": 0.0855143112
+        }
+    ],
+    "connectivity_micro": [
+        {
+            "Split": "test",
+            "Model": "A",
+            "TP": 7133,
+            "FP": 2397,
+            "FN": 89774,
+            "Precision": 0.748478489,
+            "Recall": 0.0736066538,
+            "F1": 0.1340323384
+        },
+        {
+            "Split": "test",
+            "Model": "B",
+            "TP": 4843,
+            "FP": 1399,
+            "FN": 92064,
+            "Precision": 0.7758731176,
+            "Recall": 0.0499757499,
+            "F1": 0.0939029947
+        },
+        {
+            "Split": "test",
+            "Model": "C",
+            "TP": 7555,
+            "FP": 2868,
+            "FN": 89352,
+            "Precision": 0.7248392977,
+            "Recall": 0.0779613444,
+            "F1": 0.1407807696
+        },
+        {
+            "Split": "test",
+            "Model": "Classical",
+            "TP": 4559,
+            "FP": 1372,
+            "FN": 92348,
+            "Precision": 0.7686730737,
+            "Recall": 0.0470451051,
+            "F1": 0.0886637235
+        },
+        {
+            "Split": "validation",
+            "Model": "A",
+            "TP": 891,
+            "FP": 315,
+            "FN": 7008,
+            "Precision": 0.7388059701,
+            "Recall": 0.1127990885,
+            "F1": 0.1957166392
+        },
+        {
+            "Split": "validation",
+            "Model": "B",
+            "TP": 659,
+            "FP": 157,
+            "FN": 7240,
+            "Precision": 0.8075980392,
+            "Recall": 0.0834282821,
+            "F1": 0.1512335055
+        },
+        {
+            "Split": "validation",
+            "Model": "C",
+            "TP": 753,
+            "FP": 238,
+            "FN": 7146,
+            "Precision": 0.7598385469,
+            "Recall": 0.0953285226,
+            "F1": 0.1694038245
+        },
+        {
+            "Split": "validation",
+            "Model": "Classical",
+            "TP": 646,
+            "FP": 69,
+            "FN": 7253,
+            "Precision": 0.9034965035,
+            "Recall": 0.0817825041,
+            "F1": 0.149988391
+        }
+    ]
+}
