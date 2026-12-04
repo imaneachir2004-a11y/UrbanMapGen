@@ -1,22 +1,2 @@
-# Modeles entraines
-
-## Variante A : Pix2Pix
-Poids : generator_best.pth
-
-## Variante B : Pix2Pix + Edge Loss
-Poids : generator_B_best.pth
-
-## Variante C : Edge + Continuity Loss
-Poids : generator_C_best.pth
-
-Les poids sont conserves dans Google Drive,
-dans UrbanMap_Gen/models/.
-
-Ils ne sont pas inclus directement dans GitHub
-en raison de leur taille.
-
-Les variantes utilisent des initialisations
-successives et des durees d'entrainement differentes.
-
-Les poids doivent etre recuperes aupres des auteurs
-pour reproduire les evaluations sans reentrainement.
+# Poids historiques (non inclus)
+Dans le dossier Drive `UrbanMap_Gen/models`, placer `generator_best.pth`, `generator_B_best.pth`, `generator_C_best.pth`. Le mode historique requiert également les CSV individuels et les annotations HSV sauvegardés dans ce dossier. Accès privé auprès des auteures.

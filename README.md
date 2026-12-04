@@ -1,121 +1,53 @@
 # UrbanMap Gen
 
-## Présentation du projet
+**Génération de cartes routières à partir d’images aériennes par apprentissage profond**
 
-UrbanMap Gen est un projet académique en Intelligence Artificielle et Data visant à générer automatiquement des cartes routières à partir d'images aériennes grâce aux réseaux antagonistes génératifs conditionnels (cGAN).
+Projet académique — EMSI Marrakech, 5e année IA & Data, 2026–2027.
 
-Le projet repose sur l'architecture Pix2Pix et étudie l'apport de la détection des contours et de la régularisation de la continuité topologique des réseaux routiers.
+**Auteures :** Imane Achir et Salma Ben Khallouq. **Encadrante :** Mme Oumayma Ouedrhiri.
 
-## Objectifs
+## Objectif
+Traduire des images aériennes en cartes stylisées et évaluer la cohérence des réseaux routiers extraits. Comparer Pix2Pix standard (A), Pix2Pix avec contours Sobel (B), Pix2Pix avec contours et continuité souple de type clDice (C), et une baseline classique CLAHE/seuillage/morphologie.
 
-- Transformer des images aériennes en cartes routières.
-- Implémenter une architecture Pix2Pix basée sur U-Net et PatchGAN.
-- Améliorer la représentation des contours routiers.
-- Étudier la continuité et la connectivité des routes générées.
-- Comparer les performances de trois variantes du modèle.
-- Évaluer les résultats par rapport à une méthode classique de traitement d'images.
+![Pipeline](diagrams/01_pipeline.png)
 
-## Technologies utilisées
+## Données
+[Maps Pix2Pix](https://efrosgans.eecs.berkeley.edu/pix2pix/datasets/maps.tar.gz) : 986 paires d’entraînement, 110 de validation interne et 1 098 de test (validation officielle). Redimensionnement 256 × 256, normalisation RGB dans [-1,1], graine 42. Les images sources ne sont pas redistribuées.
 
-- Python
-- PyTorch
-- Torchvision
-- OpenCV
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Scikit-image
-- Google Colab — GPU NVIDIA Tesla T4
+## Architecture
+![U-Net](diagrams/02_unet.png)
+![PatchGAN](diagrams/03_patchgan.png)
 
-## Dataset
+Générateur U-Net (54 415 043 paramètres), discriminateur PatchGAN (2 768 705 paramètres, sortie 30 × 30). Adam, lr 0,0002, betas (0,5 ; 0,999). A : GAN + 100 L1 ; B : A + 10 Edge ; C : B + 2 Continuity.
 
-Le projet utilise le dataset Maps associé à Pix2Pix.
+![Continuité](diagrams/04_continuite.png)
+![Pertes](diagrams/05_pertes.png)
 
-[Dataset original](https://efrosgans.eecs.berkeley.edu/pix2pix/datasets/maps.tar.gz)
+## Résultats historiques définitifs — test
 
-### Dataset réalisé
+| Modèle | IoU | Précision pixel | Rappel pixel | F1 pixel | F1 connexion micro |
+|---|---:|---:|---:|---:|---:|
+| Classique | 0,0752 | 0,0977 | 0,2596 | 0,1359 | 0,0887 |
+| A | **0,2798** | 0,5332 | **0,3761** | **0,4238** | 0,1340 |
+| B | 0,2429 | 0,5569 | 0,3063 | 0,3763 | 0,0939 |
+| C | 0,2713 | **0,5683** | 0,3480 | 0,4107 | **0,1408** |
 
-Les images originales sont séparées en images aériennes et cartes cibles, redimensionnées à 256 × 256 pixels. Les masques routiers sont générés automatiquement par seuillage HSV.
+Scores pixel macro par image, valeurs indéfinies exclues. Connexions : 200 paires par image exploitable, tolérance 3 pixels. C réduit la longueur de fausses routes de 32,17 % par rapport à A. Sur 1 083 images comparables, C améliore le F1 de connexion dans 398 cas, le détériore dans 508 et le laisse inchangé dans 177.
 
-| Ensemble | Nombre d'exemples |
-|---|---:|
-| Entraînement | 986 |
-| Validation | 110 |
-| Test | 1098 |
-| Total | 2194 |
+## Reproduction sur Colab
+1. Ouvrir `UrbanMap_Gen_Final_Complete.ipynb` dans Google Colab et activer un GPU.
+2. Monter Drive. Le chemin par défaut est `/content/gdrive/MyDrive/UrbanMap_Gen`.
+3. Consulter `datasets/README.md` et `models/README.md` pour les fichiers nécessaires.
+4. Pour réutiliser les résultats historiques, garder `RUN_TRAINING=False`, `RECOMPUTE=False`, `REBUILD_DATASET=False`, `REVIEW_HSV=False`. Ce mode nécessite les données, poids, annotations et CSV historiques privés.
+5. Pour reconstruire les données et entraîner de nouveaux modèles, activer `REBUILD_DATASET=True`, `RUN_TRAINING=True` et suivre la section de revue HSV. Les nouveaux résultats sont isolés dans `reproduction_results`. La reproduction exacte des poids historiques n’est pas garantie.
 
-Caractéristiques du dataset prétraité :
+Le notebook est conçu pour Colab ; `requirements.txt` liste les dépendances Python principales sans verrouiller les versions. La configuration JSON est documentaire, non chargée automatiquement par le notebook.
 
-- 6582 fichiers PNG.
-- Résolution : 256 × 256 pixels.
-- Taille totale : 431,44 Mo.
-- Couverture routière moyenne : 10,01 %.
-- 116 masques vides.
-- Métadonnées enregistrées au format CSV.
-- Aucun fichier manquant lors de la vérification.
+## Limites
+Les masques HSV sont des pseudo-annotations. La revue de 30 tuiles (300 points) assistée par IA a identifié 249 vrais positifs et 51 incertains, sans faux positif identifié ; ce n’est pas une validation humaine indépendante ni une mesure du rappel. La sélection des seuils sur validation reste à documenter. Le Break Proxy est un indicateur indirect. Les entraînements successifs ne constituent pas une ablation contrôlée. Le rappel micro de connexion de C (0,0780) est insuffisant pour la navigation directe.
 
-Les images du dataset ne sont pas redistribuées dans ce dépôt. Le notebook contient la procédure de reconstruction du dataset prétraité.
-
-## Architecture et modèles
-
-### Modèle A — Pix2Pix
-
-Architecture de référence combinant un générateur U-Net, un discriminateur PatchGAN et une fonction de perte adversariale associée à une perte L1.
-
-### Modèle B — Pix2Pix + Edge Loss
-
-Extension du modèle A avec une fonction de perte basée sur les contours de Sobel.
-
-### Modèle C — Pix2Pix + Edge Loss + Continuity Loss
-
-Extension intégrant une régularisation différentiable inspirée de clDice afin de favoriser la continuité des structures routières.
-
-## Résultats expérimentaux
-
-### Évaluation sur l'ensemble de test
-
-| Modèle | IoU | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| A — Pix2Pix | 0.2906 | 0.5043 | 0.4095 | 0.4364 |
-| B — Edge Loss | 0.2642 | 0.5256 | 0.3485 | 0.4030 |
-| C — Edge + Continuity | 0.2912 | 0.5328 | 0.3950 | 0.4347 |
-
-### Évaluation de la connectivité
-
-| Modèle | Precision | Recall | F1-score |
-|---|---:|---:|---:|
-| A | 0.6957 | 0.0979 | 0.1717 |
-| B | 0.7454 | 0.0658 | 0.1209 |
-| C | 0.6805 | 0.1176 | 0.2006 |
-
-Le modèle C obtient le meilleur IoU et le meilleur F1-score de connectivité, tandis que le modèle A conserve le meilleur F1-score pixel à pixel.
-
-Le modèle C présente une amélioration relative d'environ 16,8 % du F1-score de connectivité par rapport au modèle A.
-
-## Exécution du projet
-
-1. Télécharger le dataset original.
-2. Ouvrir le notebook dans Google Colab.
-3. Activer un environnement GPU.
-4. Connecter Google Drive.
-5. Configurer les chemins des données et des modèles.
-6. Exécuter les cellules de préparation et d'évaluation.
-
-[Ouvrir le notebook dans Google Colab](https://colab.research.google.com/github/imaneachir2004-a11y/UrbanMapGen/blob/main/UrbanMap_Gen_Final.ipynb)
-
-Les poids sauvegardés sont nécessaires pour reproduire directement les évaluations sans réentraînement.
-
-## Limites et perspectives
-
-- Les masques HSV constituent des annotations automatiques imparfaites.
-- Certaines routes fines ou discontinues restent difficiles à détecter.
-- Le rappel de connectivité demeure faible.
-- Les initialisations successives et les durées d'entraînement différentes limitent l'attribution des améliorations à une seule fonction de perte.
-- Une validation humaine indépendante et des expérimentations supplémentaires permettraient de renforcer les conclusions.
-
-## Cadre académique
-
-Projet UrbanMap Gen — Cycle ingénieur, Intelligence Artificielle et Data.
-
-EMSI Marrakech — Année universitaire 2026-2027.S
+## Références
+- [Isola et al., Pix2Pix, CVPR 2017](https://arxiv.org/abs/1611.07004)
+- [Ronneberger et al., U-Net, 2015](https://arxiv.org/abs/1505.04597)
+- [Shit et al., clDice, CVPR 2021](https://arxiv.org/abs/2003.07311)
+- [Dépôt Pix2Pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix)
